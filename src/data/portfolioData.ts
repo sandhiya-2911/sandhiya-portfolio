@@ -1,3 +1,4 @@
+
 export interface SkillCategory {
   id: 'languages' | 'web' | 'ml' | 'tools';
   label: string;
@@ -58,7 +59,10 @@ export const PROFILE = {
   college: 'KPR Institute of Engineering and Technology, Coimbatore',
   degree: 'B.E. Computer Science and Engineering',
   period: '2025–2029',
-  photoPath: '/assets/aistudio/image_0e2c6d3f.png',
+
+  // Updated GitHub Pages photo path
+  photoPath: '/sandhiya-portfolio/assets/aistudio/image_0e2c6d3f.png',
+
   about:
     "Hello! I'm Sandhiya B, a Computer Science and Engineering student at KPR Institute of Engineering and Technology. I'm interested in web development, machine learning, artificial intelligence and cybersecurity. I enjoy learning new technologies and building practical projects that solve real-world problems. I'm continuously developing my technical skills and exploring opportunities to grow as a developer.",
   linkedinUrl: 'https://linkedin.com/in/sandhiya-b-55291a380',
