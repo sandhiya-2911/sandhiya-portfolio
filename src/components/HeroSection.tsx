@@ -57,7 +57,7 @@ export function HeroSection() {
                         alt="Portrait photograph of Sandhiya B"
                         referrerPolicy="no-referrer"
                         onError={() => setImgError(true)}
-                        className="absolute max-w-none w-[139.54%] h-[113.57%] -left-[19.77%] -top-[9.17%] select-none pointer-events-none"
+                       className="w-full h-full object-cover object-center select-none pointer-events-none"
                       />
                     ) : (
                       <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-blue-900 via-slate-900 to-violet-900 text-3xl font-display font-semibold text-cyan-200">
