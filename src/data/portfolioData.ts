@@ -60,7 +60,6 @@ export const PROFILE = {
   degree: 'B.E. Computer Science and Engineering',
   period: '2025–2029',
 
-  // Updated GitHub Pages photo path
   photoPath: '/sandhiya-portfolio/assets/aistudio/image_0e2c6d3f.png',
 
   about:
@@ -138,7 +137,7 @@ export const PROJECTS: ProjectItem[] = [
       'Created a Streamlit web application that displays the phishing probability score.',
       'Added a classification report and confusion matrix.',
     ],
-    githubUrl: null,
+    githubUrl: 'https://github.com/sandhiya-2911/phishing-url-detector',
   },
   {
     id: 'daily-task-planner',
@@ -156,7 +155,7 @@ export const PROJECTS: ProjectItem[] = [
       'Displays total, pending and completed task counts.',
       'Uses browser storage to retain tasks after closing the application.',
     ],
-    githubUrl: null,
+    githubUrl: 'https://github.com/sandhiya-2911/daily-task-planner',
   },
 ];
 
