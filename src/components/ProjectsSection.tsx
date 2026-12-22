@@ -1,4 +1,5 @@
-import { ArrowUpRight, Github } from 'lucide-react';
+
+import { ArrowUpRight, Github, ExternalLink } from 'lucide-react';
 import { PROJECTS, type ProjectItem } from '../data/portfolioData';
 import { useReveal } from '../hooks/useReveal';
 import { ProjectIllustration } from './ProjectIllustrations';
@@ -83,25 +84,31 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps) {
                       <ArrowUpRight className="w-4 h-4" />
                     </button>
 
-                    {project.githubUrl ? (
-                      <a
-                        href={project.githubUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs font-medium text-slate-100 bg-slate-800/80 hover:bg-slate-700/80 border border-slate-700 transition-colors whitespace-nowrap shrink-0"
-                      >
-                        <Github className="w-3.5 h-3.5" />
-                        GitHub Repo
-                      </a>
-                    ) : (
-                      <span
-                        title="Repository link placeholder — to be added"
-                        className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs font-medium text-slate-400 bg-[#070d1d] border border-dashed border-slate-700/90 whitespace-nowrap shrink-0"
-                      >
-                        <Github className="w-3.5 h-3.5 text-slate-500" />
-                        GitHub link — coming soon
-                      </span>
-                    )}
+                    <div className="flex flex-wrap items-center gap-2">
+                      {project.githubUrl && (
+                        <a
+                          href={project.githubUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs font-medium text-slate-100 bg-slate-800/80 hover:bg-slate-700/80 border border-slate-700 transition-colors whitespace-nowrap"
+                        >
+                          <Github className="w-3.5 h-3.5" />
+                          GitHub Repo
+                        </a>
+                      )}
+
+                      {project.liveDemoUrl && (
+                        <a
+                          href={project.liveDemoUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs font-medium text-white bg-cyan-600 hover:bg-cyan-500 transition-colors whitespace-nowrap"
+                        >
+                          <ExternalLink className="w-3.5 h-3.5" />
+                          Live Demo
+                        </a>
+                      )}
+                    </div>
                   </div>
                 </div>
               </div>
