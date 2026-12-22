@@ -17,6 +17,7 @@ export interface ProjectItem {
   summary: string;
   highlights: string[];
   githubUrl: string | null;
+  liveDemoUrl: string | null;
 }
 
 export interface CertificationItem {
@@ -59,9 +60,7 @@ export const PROFILE = {
   college: 'KPR Institute of Engineering and Technology, Coimbatore',
   degree: 'B.E. Computer Science and Engineering',
   period: '2025–2029',
-
   photoPath: '/sandhiya-portfolio/assets/aistudio/image_0e2c6d3f.png',
-
   about:
     "Hello! I'm Sandhiya B, a Computer Science and Engineering student at KPR Institute of Engineering and Technology. I'm interested in web development, machine learning, artificial intelligence and cybersecurity. I enjoy learning new technologies and building practical projects that solve real-world problems. I'm continuously developing my technical skills and exploring opportunities to grow as a developer.",
   linkedinUrl: 'https://linkedin.com/in/sandhiya-b-55291a380',
@@ -138,6 +137,7 @@ export const PROJECTS: ProjectItem[] = [
       'Added a classification report and confusion matrix.',
     ],
     githubUrl: 'https://github.com/sandhiya-2911/phishing-url-detector',
+    liveDemoUrl: null,
   },
   {
     id: 'daily-task-planner',
@@ -156,6 +156,7 @@ export const PROJECTS: ProjectItem[] = [
       'Uses browser storage to retain tasks after closing the application.',
     ],
     githubUrl: 'https://github.com/sandhiya-2911/daily-task-planner',
+    liveDemoUrl: 'https://sandhiya-2911.github.io/daily-task-planner/',
   },
 ];
 
