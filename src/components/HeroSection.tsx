@@ -1,43 +1,127 @@
-import { useState } from 'react';
+
+import { useEffect, useRef, useState } from 'react';
+import { motion } from 'motion/react';
+import gsap from 'gsap';
 import { ArrowDown } from 'lucide-react';
 import { PROFILE } from '../data/portfolioData';
 
 export function HeroSection() {
   const [imgError, setImgError] = useState(false);
+  const sectionRef = useRef<HTMLElement>(null);
+
+  // GSAP animations
+  useEffect(() => {
+    const ctx = gsap.context(() => {
+      // Background grid animation
+      gsap.fromTo(
+        '.hero-gsap-grid',
+        {
+          opacity: 0,
+          scale: 1.03,
+        },
+        {
+          opacity: 0.45,
+          scale: 1,
+          duration: 1.6,
+          ease: 'power2.out',
+        }
+      );
+
+      // Profile image ambient glow animation
+      gsap.fromTo(
+        '.hero-ambient-halo',
+        {
+          opacity: 0.3,
+          scale: 0.85,
+        },
+        {
+          opacity: 0.8,
+          scale: 1,
+          duration: 2,
+          delay: 0.4,
+          ease: 'power2.out',
+        }
+      );
+    }, sectionRef);
+
+    return () => ctx.revert();
+  }, []);
 
   return (
     <section
+      ref={sectionRef}
       id="home"
       aria-label="Introduction"
       className="relative min-h-[calc(100vh-4rem)] pt-28 pb-16 md:pt-32 md:pb-20 flex flex-col justify-center overflow-hidden"
     >
-      {/* Subtle architectural grid backdrop */}
-      <div aria-hidden="true" className="subtle-grid pointer-events-none absolute inset-0" />
+      {/* GSAP animated background grid */}
+      <div
+        aria-hidden="true"
+        className="hero-gsap-grid subtle-grid pointer-events-none absolute inset-0"
+      />
 
       <div className="relative max-w-6xl mx-auto px-6 w-full">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
-          {/* Left Column: Typographic hierarchy */}
-          <div className="lg:col-span-7 order-2 lg:order-1 text-center lg:text-left">
-            <h1 className="font-display font-bold tracking-tight text-white leading-[1.06] text-[clamp(2.5rem,5vw,4.25rem)] mb-4">
+
+          {/* Left Column: Motion animated introduction */}
+          <motion.div
+            className="lg:col-span-7 order-2 lg:order-1 text-center lg:text-left"
+            initial={{ opacity: 0, y: 45 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.9, ease: 'easeOut' }}
+          >
+            <motion.h1
+              className="font-display font-bold tracking-tight text-white leading-[1.06] text-[clamp(2.5rem,5vw,4.25rem)] mb-4"
+              initial={{ opacity: 0, y: 25 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, delay: 0.2 }}
+            >
               <span className="text-gradient">{PROFILE.name}</span>
-            </h1>
+            </motion.h1>
 
-            <p className="font-display text-lg sm:text-xl md:text-2xl text-slate-100 font-medium leading-snug max-w-2xl mx-auto lg:mx-0 mb-2.5">
+            <motion.p
+              className="font-display text-lg sm:text-xl md:text-2xl text-slate-100 font-medium leading-snug max-w-2xl mx-auto lg:mx-0 mb-2.5"
+              initial={{ opacity: 0, y: 25 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, delay: 0.4 }}
+            >
               {PROFILE.primaryRole}
-            </p>
+            </motion.p>
 
-            <p className="text-sm sm:text-base text-slate-300 font-normal leading-relaxed max-w-2xl mx-auto lg:mx-0">
+            <motion.p
+              className="text-sm sm:text-base text-slate-300 font-normal leading-relaxed max-w-2xl mx-auto lg:mx-0"
+              initial={{ opacity: 0, y: 25 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, delay: 0.6 }}
+            >
               {PROFILE.secondaryRoles}
-            </p>
-          </div>
+            </motion.p>
+          </motion.div>
 
-          {/* Right Column: Prominent circular uploaded portrait with glowing blue-purple-cyan ring */}
-          <div className="lg:col-span-5 order-1 lg:order-2 flex justify-center lg:justify-end">
-            <div className="relative portrait-float">
-              {/* Soft outer ambient halo */}
+          {/* Right Column: Animated profile portrait */}
+          <motion.div
+            className="lg:col-span-5 order-1 lg:order-2 flex justify-center lg:justify-end"
+            initial={{ opacity: 0, scale: 0.8, x: 40 }}
+            animate={{ opacity: 1, scale: 1, x: 0 }}
+            transition={{
+              duration: 1,
+              delay: 0.3,
+              ease: 'easeOut'
+            }}
+          >
+            <motion.div
+              className="relative portrait-float"
+              animate={{ y: [0, -10, 0] }}
+              transition={{
+                duration: 4,
+                repeat: Infinity,
+                ease: 'easeInOut'
+              }}
+            >
+              {/* GSAP animated ambient halo */}
               <div
                 aria-hidden="true"
-                className="absolute -inset-6 rounded-full bg-gradient-to-tr from-blue-600/30 via-cyan-400/20 to-violet-600/35 blur-3xl opacity-80"
+                className="hero-ambient-halo absolute -inset-6 rounded-full bg-gradient-to-tr from-blue-600/30 via-cyan-400/20 to-violet-600/35 blur-3xl opacity-80"
               />
 
               {/* Rotating gradient ring border */}
@@ -47,9 +131,8 @@ export function HeroSection() {
                   className="portrait-ring-spin absolute inset-0 rounded-full"
                 />
 
-                {/* Inner dark separator hairline */}
+                {/* Inner dark separator */}
                 <div className="relative w-full h-full rounded-full p-[5px] bg-[#050914]">
-                  {/* Exact circle crop eliminating the source image's outer matte without distorting face */}
                   <div className="relative w-full h-full rounded-full overflow-hidden bg-[#1b1e23]">
                     {!imgError ? (
                       <img
@@ -57,7 +140,7 @@ export function HeroSection() {
                         alt="Portrait photograph of Sandhiya B"
                         referrerPolicy="no-referrer"
                         onError={() => setImgError(true)}
-                       className="w-full h-full object-cover object-center select-none pointer-events-none"
+                        className="w-full h-full object-cover object-center select-none pointer-events-none"
                       />
                     ) : (
                       <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-blue-900 via-slate-900 to-violet-900 text-3xl font-display font-semibold text-cyan-200">
@@ -67,23 +150,30 @@ export function HeroSection() {
                   </div>
                 </div>
               </div>
-            </div>
-          </div>
+            </motion.div>
+          </motion.div>
         </div>
 
-        {/* Scroll down anchor */}
-        <div className="mt-14 lg:mt-20 flex justify-center lg:justify-start">
-          <a
+        {/* Animated scroll down button */}
+        <motion.div
+          className="mt-14 lg:mt-20 flex justify-center lg:justify-start"
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, delay: 0.9 }}
+        >
+          <motion.a
             href="#about"
-            className="inline-flex items-center gap-2 text-xs font-medium tracking-wide text-slate-400 hover:text-cyan-300 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 rounded px-2 py-1"
+            whileHover={{ y: 5, color: '#67e8f9' }}
+            whileTap={{ scale: 0.95 }}
+            className="inline-flex items-center gap-2 text-xs font-medium tracking-wide text-slate-400 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 rounded px-2 py-1"
           >
             <ArrowDown className="w-3.5 h-3.5" />
             Scroll to explore
-          </a>
-        </div>
+          </motion.a>
+        </motion.div>
       </div>
 
-      {/* Subtle full-width editorial marquee divider */}
+      {/* Existing editorial marquee */}
       <div
         aria-hidden="true"
         className="mt-14 border-y border-slate-800/60 bg-[#070d1d]/60 py-3.5 overflow-hidden select-none"
