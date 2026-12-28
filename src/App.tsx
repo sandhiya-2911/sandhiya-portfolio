@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { AboutSection } from './components/AboutSection';
 import { AchievementsSection } from './components/AchievementsSection';
 import { CertificationsSection } from './components/CertificationsSection';
@@ -13,7 +13,16 @@ import { SkillsSection } from './components/SkillsSection';
 import type { ProjectItem } from './data/portfolioData';
 
 export default function App() {
-  const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
+  const [selectedProject, setSelectedProject] =
+    useState<ProjectItem | null>(null);
+
+  useEffect(() => {
+    document.documentElement.style.scrollBehavior = 'smooth';
+
+    return () => {
+      document.documentElement.style.scrollBehavior = '';
+    };
+  }, []);
 
   return (
     <div className="min-h-screen portfolio-backdrop text-slate-100">
@@ -26,7 +35,7 @@ export default function App() {
 
       <Navbar />
 
-      <main>
+      <main id="main-content">
         <HeroSection />
         <AboutSection />
         <SkillsSection />
