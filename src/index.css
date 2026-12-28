@@ -1,22 +1,50 @@
 @import "tailwindcss";
-/* Premium animated gradient ring around hero portrait */
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background: #020617;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+.portfolio-backdrop {
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse at 15% 10%, rgba(8, 145, 178, 0.16), transparent 40%),
+    radial-gradient(ellipse at 85% 30%, rgba(79, 70, 229, 0.14), transparent 40%),
+    linear-gradient(135deg, #020617 0%, #0f172a 50%, #020617 100%);
+}
+
+.text-gradient {
+  background: linear-gradient(90deg, #67e8f9, #60a5fa, #a78bfa);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+.subtle-grid {
+  background-image:
+    linear-gradient(rgba(148, 163, 184, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(148, 163, 184, 0.06) 1px, transparent 1px);
+  background-size: 45px 45px;
+}
 
 @keyframes ring-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
 }
 
 @keyframes ring-glow {
   0% {
-    filter:
-      drop-shadow(0 0 5px rgba(34, 211, 238, 0.35))
-      drop-shadow(0 0 12px rgba(59, 130, 246, 0.2));
+    filter: drop-shadow(0 0 5px rgba(34, 211, 238, 0.35));
   }
-
   100% {
     filter:
       drop-shadow(0 0 12px rgba(34, 211, 238, 0.65))
@@ -27,18 +55,26 @@
 .portrait-ring-spin {
   background: conic-gradient(
     from 0deg,
-    #3b82f6 0deg,
-    #22d3ee 70deg,
-    #67e8f9 120deg,
-    #8b5cf6 190deg,
-    #a78bfa 240deg,
-    #38bdf8 310deg,
-    #3b82f6 360deg
+    #3b82f6,
+    #22d3ee,
+    #67e8f9,
+    #8b5cf6,
+    #a78bfa,
+    #38bdf8,
+    #3b82f6
   );
-
   animation:
     ring-spin 10s linear infinite,
     ring-glow 3s ease-in-out infinite alternate;
-
   will-change: transform, filter;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .portrait-ring-spin {
+    animation: none;
+  }
 }
