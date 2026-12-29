@@ -1,4 +1,3 @@
-
 import { useEffect, useRef, useState } from 'react';
 import { motion } from 'motion/react';
 import gsap from 'gsap';
@@ -22,14 +21,12 @@ export function HeroSection() {
         defaults: { ease: 'power3.out' },
       });
 
-      // Background animation
       tl.fromTo(
         '.hero-gsap-grid',
         { opacity: 0, scale: 1.05 },
         { opacity: 0.45, scale: 1, duration: 1.2 }
       );
 
-      // Name: letter by letter
       if (letters?.length) {
         tl.fromTo(
           letters,
@@ -52,7 +49,6 @@ export function HeroSection() {
         );
       }
 
-      // Role and description appear after name
       tl.fromTo(
         intro,
         { opacity: 0, y: 25 },
@@ -65,7 +61,6 @@ export function HeroSection() {
         '-=0.2'
       );
 
-      // Glowing background
       tl.fromTo(
         '.hero-ambient-halo',
         { opacity: 0, scale: 0.7 },
@@ -194,36 +189,6 @@ export function HeroSection() {
             Scroll to explore
           </motion.a>
         </motion.div>
-      </div>
-
-      {/* Editorial marquee */}
-      <div
-        aria-hidden="true"
-        className="mt-14 border-y border-slate-800/60 bg-[#070d1d]/60 py-3.5 overflow-hidden select-none"
-      >
-        <div className="marquee-track text-xs tracking-[0.14em] text-slate-400/90 font-medium">
-          {[0, 1].map((copy) => (
-            <div
-              key={copy}
-              className="flex items-center gap-10 pr-10 whitespace-nowrap"
-            >
-              <span>Computer Science &amp; Engineering</span>
-              <span className="text-cyan-400/60">·</span>
-              <span>Web Development</span>
-              <span className="text-blue-400/60">·</span>
-              <span>Machine Learning</span>
-              <span className="text-purple-400/60">·</span>
-              <span>Artificial Intelligence</span>
-              <span className="text-cyan-400/60">·</span>
-              <span>Cybersecurity</span>
-              <span className="text-blue-400/60">·</span>
-              <span>Problem Solving</span>
-              <span className="text-purple-400/60">·</span>
-              <span>KPR Institute of Engineering and Technology</span>
-              <span className="text-cyan-400/60">·</span>
-            </div>
-          ))}
-        </div>
       </div>
     </section>
   );
