@@ -36,9 +36,14 @@ body {
   background-size: 45px 45px;
 }
 
+/* Portrait ring animations */
 @keyframes ring-spin {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 @keyframes ring-glow {
@@ -69,6 +74,7 @@ body {
   will-change: transform, filter;
 }
 
+/* Reduced motion accessibility */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
